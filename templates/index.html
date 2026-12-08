@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Beranda{% endblock %}
+
+{% block content %}
+<!-- Foto dan nama -->
+<header class="hero text-center text-white">
+    <div class="container">
+        <img class="hero-photo rounded-circle" src="{{ url_for('static', filename='img/myprofilgw.jpg') }}" alt="Foto Rehan Firdaus">
+        <h1 class="hero-name">Rehan Firdaus</h1>
+        <p class="hero-role">Mahasiswa Aktif Semester 3</p>
+    </div>
+    <svg class="wave wave-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M0,96L48,133.3C96,171,192,245,288,277.3C384,309,480,299,576,266.7C672,235,768,181,864,186.7C960,192,1056,256,1152,272C1248,288,1344,256,1392,240L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+    </svg>
+</header>
+
+<main>
+    <!-- Identitas: kartu dibuat oleh script.js dari array identitas -->
+    <section id="identitas" class="section">
+        <div class="container">
+            <h2 class="section-title">Identitas Saya</h2>
+            <div class="row g-4 justify-content-center" id="daftarIdentitas"></div>
+        </div>
+    </section>
+
+    <!-- Pintasan ke halaman lain -->
+    <section class="section section-soft">
+        <div class="container">
+            <h2 class="section-title">Jelajahi</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-12 col-md-6 col-lg-5">
+                    <a class="cta-card" href="{{ url_for('pencapaian') }}">
+                        <h3>Pencapaian</h3>
+                        <p>Nilai matakuliah semester 1 dan 2, lengkap dengan pencarian, filter, dan form tambah data.</p>
+                    </a>
+                </div>
+                {# Kartu kedua menyesuaikan peran: admin, member, atau tamu #}
+                <div class="col-12 col-md-6 col-lg-5">
+                    {% if session.get("role") == "admin" %}
+                    <a class="cta-card" href="{{ url_for('admin_dashboard') }}">
+                        <h3>Dashboard Admin</h3>
+                        <p>Ringkasan angka penting dan tabel data matakuliah dalam tampilan admin.</p>
+                    </a>
+                    {% elif session.get("username") %}
+                    <a class="cta-card" href="{{ url_for('akun') }}">
+                        <h3>Akun Saya</h3>
+                        <p>Lihat data akunmu dan pesan yang pernah kamu kirim.</p>
+                    </a>
+                    {% else %}
+                    <a class="cta-card" href="{{ url_for('login') }}">
+                        <h3>Login</h3>
+                        <p>Masuk sebagai admin atau member untuk membuka fitur akun.</p>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}

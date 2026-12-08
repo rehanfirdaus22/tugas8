@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{# Pewarisan bertingkat: base.html -> admin/base_admin.html -> halaman admin #}
+{% block content %}
+<div class="admin-wrap">
+    <div class="container-fluid">
+        <div class="row">
+
+            {# Sidebar: disembunyikan di layar kecil (d-none d-md-block) #}
+            <aside class="col-md-3 col-lg-2 d-none d-md-block admin-sidebar py-4">
+                <p class="sidebar-title">Menu Admin</p>
+                <nav class="nav flex-column gap-1">
+                    <a class="nav-link {{ 'active' if request.endpoint == 'admin_dashboard' }}" href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                    <a class="nav-link {{ 'active' if request.endpoint == 'admin_matakuliah' }}" href="{{ url_for('admin_matakuliah') }}">Data Matakuliah</a>
+                    <a class="nav-link {{ 'active' if request.endpoint == 'admin_tambah_matakuliah' }}" href="{{ url_for('admin_tambah_matakuliah') }}">Tambah Matakuliah</a>
+                    <a class="nav-link {{ 'active' if request.endpoint == 'admin_pesan' }}" href="{{ url_for('admin_pesan') }}">Pesan Masuk</a>
+                </nav>
+                <hr>
+                <a class="nav-link text-muted" href="{{ url_for('index') }}">&larr; Lihat situs</a>
+            </aside>
+
+            <section class="col-md-9 col-lg-10 p-3 p-md-4">
+                {# Menu pengganti sidebar di layar kecil #}
+                <nav class="nav nav-pills admin-pills d-md-none mb-3">
+                    <a class="nav-link {{ 'active' if request.endpoint == 'admin_dashboard' }}" href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                    <a class="nav-link {{ 'active' if request.endpoint == 'admin_matakuliah' }}" href="{{ url_for('admin_matakuliah') }}">Data  </a>
+                    <a class="nav-link {{ 'active' if request.endpoint == 'admin_tambah_matakuliah' }}" href="{{ url_for('admin_tambah_matakuliah') }}">Tambah</a>
+                    <a class="nav-link {{ 'active' if request.endpoint == 'admin_pesan' }}" href="{{ url_for('admin_pesan') }}">Pesan</a>
+                </nav>
+
+                {# Topbar halaman: judul dan nama admin #}
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                    <h1 class="h3 mb-0">{% block judul %}{% endblock %}</h1>
+                    <span class="text-muted small">Login sebagai: {{ session.get("nama") }}</span>
+                </div>
+
+                {% block admin_content %}{% endblock %}
+            </section>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{# Halaman admin tidak memakai footer bergelombang #}
+{% block footer %}{% endblock %}

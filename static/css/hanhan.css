@@ -1,0 +1,348 @@
+/* =========================================================
+   hanhan.css - Halaman profil Rehan Firdaus
+   Urutan: variabel, dasar, hero, gelombang, section,
+           kartu identitas, tabel, IPK, footer, responsif
+   ========================================================= */
+
+/* ---------- Variabel warna ---------- */
+:root {
+    --violet: #9a08dd;
+    --coral: #dd4c4f;
+    --deep: #7420d3;
+    --purple: #5000ca;
+    --ink: #2b2140;
+    --muted: #7a6f94;
+    --soft: #f7f3fd;
+}
+
+/* ---------- Dasar ---------- */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* supaya judul tidak tertutup navbar saat klik menu */
+}
+
+body {
+    background: #fff;
+    color: var(--ink);
+}
+
+/* ---------- Hero (foto dan nama) ---------- */
+.hero {
+    padding-top: 120px;
+    background: linear-gradient(180deg, var(--violet) 0%, var(--coral) 100%);
+}
+
+.hero-photo {
+    width: 200px;
+    height: 200px;
+    object-fit: cover; /* foto tidak gepeng walaupun bukan persegi */
+    border: 5px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    margin-bottom: 1.25rem;
+}
+
+.hero-name {
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.hero-role {
+    font-size: 1.25rem;
+    margin-bottom: 0;
+    opacity: 0.92;
+}
+
+.hero .container {
+    padding-bottom: 2rem;
+}
+
+/* ---------- Gelombang (SVG) ---------- */
+.wave {
+    display: block; /* menghilangkan garis tipis di bawah SVG */
+    width: 100%;
+    height: clamp(70px, 10vw, 150px); /* tinggi ikut lebar layar, tapi dibatasi */
+    margin-bottom: -1px;
+}
+
+.wave-light { color: #fff; }
+.wave-dark { color: var(--purple); }
+
+/* ---------- Section ---------- */
+.section {
+    padding: 4rem 0;
+}
+
+.section-soft {
+    background: var(--soft);
+}
+
+.section-title {
+    text-align: center;
+    font-weight: 700;
+    color: var(--deep);
+    margin-bottom: 2.5rem;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 4px;
+    margin: 0.75rem auto 0;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--violet), var(--coral));
+}
+
+.section-subtitle {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* ---------- Kartu identitas ---------- */
+.info-card {
+    border: 0;
+    border-radius: 1rem;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(80, 0, 202, 0.1);
+}
+
+.info-label {
+    margin-bottom: 0.35rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.info-value {
+    margin-bottom: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* ---------- Tabel nilai ---------- */
+.table-card {
+    background: #fff;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(80, 0, 202, 0.1);
+}
+
+.table-card .table {
+    min-width: 620px; /* di layar kecil tabel digeser, bukan dipadatkan */
+}
+
+.table-head {
+    --bs-table-bg: var(--deep);
+    --bs-table-color: #fff;
+    --bs-table-border-color: var(--deep);
+}
+
+.col-no { width: 4.5rem; }
+.col-semester { width: 8rem; }
+.col-nilai { width: 7rem; }
+
+/* ---------- IPK ---------- */
+.ipk-card {
+    border: 0;
+    border-top: 4px solid var(--violet);
+    border-radius: 1rem;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(80, 0, 202, 0.1);
+}
+
+.ipk-value {
+    margin-bottom: 0;
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--deep);
+}
+
+/* ---------- Pencarian, form, dan tombol ---------- */
+.ringkasan {
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.pesan-kosong {
+    margin: 0;
+    padding: 1.5rem;
+    text-align: center;
+    font-style: italic;
+    color: var(--muted);
+}
+
+.form-card {
+    padding: 1.5rem;
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 6px 20px rgba(80, 0, 202, 0.1);
+}
+
+.btn-tema {
+    background: var(--deep);
+    border-color: var(--deep);
+    color: #fff;
+}
+
+.btn-tema:hover,
+.btn-tema:focus {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: #fff;
+}
+
+.col-aksi { width: 7rem; }
+
+/* Baris yang baru ditambahkan disorot sebentar (kelas diberi lewat jQuery) */
+.baris-baru {
+    --bs-table-bg-state: #fff3cd;
+}
+
+/* ---------- Pesan singkat (notifikasi) ---------- */
+.notif {
+    display: none; /* ditampilkan oleh jQuery fadeIn */
+    position: fixed;
+    left: 50%;
+    bottom: 1.5rem;
+    transform: translateX(-50%);
+    z-index: 1080;
+    padding: 0.65rem 1.25rem;
+    background: var(--deep);
+    color: #fff;
+    font-size: 0.9rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Halaman selain Beranda ---------- */
+.section-first {
+    padding-top: 7rem; /* ruang untuk navbar yang menempel di atas */
+}
+
+/* ---------- Kartu pintasan di Beranda ---------- */
+.cta-card {
+    display: block;
+    height: 100%;
+    padding: 1.5rem;
+    background: #fff;
+    border-radius: 1rem;
+    border-top: 4px solid var(--violet);
+    box-shadow: 0 6px 20px rgba(80, 0, 202, 0.1);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cta-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(80, 0, 202, 0.18);
+    color: var(--ink);
+}
+
+.cta-card h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--deep);
+}
+
+.cta-card p {
+    margin-bottom: 0;
+    color: var(--muted);
+}
+
+/* ---------- Dashboard admin ---------- */
+.admin-wrap {
+    min-height: 100vh;
+    padding-top: 56px; /* tinggi navbar */
+    background: var(--soft);
+}
+
+.admin-sidebar {
+    min-height: calc(100vh - 56px);
+    background: #fff;
+    border-right: 1px solid #e7e0f5;
+}
+
+.sidebar-title {
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.admin-sidebar .nav-link,
+.admin-pills .nav-link {
+    color: var(--ink);
+    border-radius: 0.5rem;
+}
+
+.admin-sidebar .nav-link.active,
+.admin-pills .nav-link.active {
+    background: var(--deep);
+    color: #fff;
+}
+
+.stat-label {
+    margin-bottom: 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.9;
+}
+
+.stat-nilai {
+    margin-bottom: 0.25rem;
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.stat-ket {
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+/* ---------- Pesan flash ---------- */
+.flash-area {
+    position: fixed;
+    top: 4.25rem; /* tepat di bawah navbar */
+    right: 1rem;
+    z-index: 1050;
+    width: min(calc(100% - 2rem), 420px);
+}
+
+.admin-pills {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    background: var(--soft); /* sama dengan section di atasnya, supaya gelombang menyatu */
+}
+
+.footer-body {
+    padding: 1.5rem 0 2.5rem;
+    background: var(--purple);
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 575.98px) {
+    .hero-photo {
+        width: 160px;
+        height: 160px;
+    }
+
+    .section {
+        padding: 3rem 0;
+    }
+}

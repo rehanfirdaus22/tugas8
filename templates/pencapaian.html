@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Pencapaian{% endblock %}
+
+{% block content %}
+<main>
+    <!-- Tabel, form, dan IPK dibuat/diatur oleh script.js -->
+        <section id="pencapaian" class="section section-soft section-first">
+            <div class="container">
+                <h2 class="section-title">Pencapaian</h2>
+
+                <h3 class="section-subtitle">Nilai Matakuliah</h3>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-md-7">
+                        <label for="cariMatakuliah" class="form-label">Cari matakuliah</label>
+                        <input type="search" id="cariMatakuliah" class="form-control" placeholder="Ketik nama matakuliah...">
+                    </div>
+                    <div class="col-12 col-md-5">
+                        <label for="filterSemester" class="form-label">Filter semester</label>
+                        <select id="filterSemester" class="form-select"></select>
+                    </div>
+                </div>
+
+                <p id="ringkasan" class="ringkasan"></p>
+
+                <div class="table-card">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover align-middle mb-0">
+                            <thead class="table-head">
+                                <tr>
+                                    <th scope="col" class="col-no text-center">No</th>
+                                    <th scope="col">Mata Kuliah</th>
+                                    <th scope="col" class="col-semester text-center">Semester</th>
+                                    <th scope="col" class="col-nilai text-center">Nilai</th>
+                                    <th scope="col" class="col-aksi text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelMatakuliah"></tbody>
+                        </table>
+                    </div>
+                    <p id="pesanKosong" class="pesan-kosong d-none">Tidak ada matakuliah yang cocok dengan pencarian.</p>
+                </div>
+
+                <h3 class="section-subtitle mt-5">Tambah Matakuliah</h3>
+                <form id="formTambah" class="form-card" novalidate>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label for="inputNama" class="form-label">Nama matakuliah</label>
+                            <input type="text" id="inputNama" class="form-control" placeholder="Contoh: PEMROGRAMAN WEB">
+                            <div class="invalid-feedback" id="errNama"></div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label for="inputSemester" class="form-label">Semester</label>
+                            <input type="number" id="inputSemester" class="form-control" min="1" max="8" placeholder="1 - 8">
+                            <div class="invalid-feedback" id="errSemester"></div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label for="inputNilai" class="form-label">Nilai</label>
+                            <select id="inputNilai" class="form-select">
+                                <option value="">Pilih</option>
+                                <option value="A">A</option>
+                                <option value="AB">AB</option>
+                                <option value="B">B</option>
+                                <option value="BC">BC</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                                <option value="E">E</option>
+                            </select>
+                            <div class="invalid-feedback" id="errNilai"></div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-tema mt-3">Tambah matakuliah</button>
+                </form>
+
+                <h3 class="section-subtitle mt-5">IPK</h3>
+                <div class="row g-4" id="daftarIpk"></div>
+            </div>
+        </section>
+</main>
+
+<!-- Modal konfirmasi hapus -->
+    <div class="modal fade" id="hapusModal" tabindex="-1" aria-labelledby="hapusModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="hapusModalLabel">Hapus matakuliah?</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <strong id="namaHapus"></strong> akan dihapus dari daftar.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-danger" id="konfirmasiHapus">Ya, hapus</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- Pesan singkat (dianimasikan dengan jQuery) -->
+<div class="notif" id="notif" role="status" aria-live="polite"></div>
+{% endblock %}
+
+{% block scripts %}
+{# Urutan skrip: jQuery dulu, baru script.js (Bootstrap sudah dimuat oleh base.html) #}
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}

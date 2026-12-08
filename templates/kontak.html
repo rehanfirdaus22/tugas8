@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "partials/_form_macros.html" import render_field %}
+{% block title %}Kontak{% endblock %}
+
+{% block content %}
+<main>
+    <section class="section section-soft section-first">
+        <div class="container">
+            <h2 class="section-title">Hubungi Saya</h2>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-12 col-lg-4">
+                    <div class="form-card h-100">
+                        <h3 class="h5 mb-3">Kirim pesan</h3>
+                        <p class="text-muted mb-2">Isi formulir di samping untuk bertanya, mengajak berkolaborasi, atau memberi saran.</p>
+                        <p class="text-muted mb-0">Pesan yang masuk bisa dilihat di halaman <a href="{{ url_for('admin_pesan') }}">Pesan Masuk</a> pada dashboard admin.</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-7">
+                    {# novalidate: validasi dilakukan server (Flask-WTF) supaya pesan errornya tampil #}
+                    <form method="post" class="form-card" novalidate>
+                        {{ form.hidden_tag() }}  {# token CSRF #}
+
+                        {{ render_field(form.nama, placeholder="Nama lengkapmu") }}
+                        {{ render_field(form.email, placeholder="nama@contoh.com") }}
+                        {{ render_field(form.telepon, placeholder="081234567890") }}
+                        {{ render_field(form.subjek) }}
+                        {{ render_field(form.pesan) }}
+
+                        {{ form.submit(class="btn btn-tema") }}
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

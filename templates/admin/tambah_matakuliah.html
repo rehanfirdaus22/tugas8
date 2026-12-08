@@ -1,0 +1,24 @@
+{% extends "admin/base_admin.html" %}
+{% from "partials/_form_macros.html" import render_field %}
+{% block title %}Tambah Matakuliah{% endblock %}
+{% block judul %}Tambah Matakuliah{% endblock %}
+
+{% block admin_content %}
+<div class="row">
+    <div class="col-12 col-lg-8 col-xl-6">
+        <form method="post" class="form-card" novalidate>
+            {{ form.hidden_tag() }}  {# token CSRF #}
+
+            {{ render_field(form.nama, placeholder="Contoh: PEMROGRAMAN WEB") }}
+
+            <div class="row">
+                <div class="col-6">{{ render_field(form.semester, placeholder="1 - 8") }}</div>
+                <div class="col-6">{{ render_field(form.nilai) }}</div>
+            </div>
+
+            {{ form.submit(class="btn btn-tema") }}
+            <a class="btn btn-light" href="{{ url_for('admin_dashboard') }}">Batal</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

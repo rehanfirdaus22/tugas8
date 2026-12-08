@@ -1,0 +1,34 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Pesan Masuk{% endblock %}
+{% block judul %}Pesan Masuk{% endblock %}
+
+{% block admin_content %}
+<p class="text-muted">{{ daftar | length }} pesan diterima dari form kontak.</p>
+
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-head">
+                <tr>
+                    <th scope="col">Waktu</th>
+                    <th scope="col">Pengirim</th>
+                    <th scope="col">Subjek</th>
+                    <th scope="col">Pesan</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in daftar %}
+                <tr>
+                    <td class="text-nowrap">{{ p.waktu }}</td>
+                    <td>{{ p.nama }}<br><small class="text-muted">{{ p.email }} &middot; {{ p.telepon }}</small></td>
+                    <td><span class="badge text-bg-secondary">{{ p.subjek }}</span></td>
+                    <td>{{ p.pesan }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="4" class="text-center text-muted py-4">Belum ada pesan masuk.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

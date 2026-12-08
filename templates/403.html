@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Akses ditolak{% endblock %}
+
+{% block content %}
+<section class="section section-first text-center">
+    <div class="container">
+        <h1 class="display-3 fw-bold text-primary-emphasis">403</h1>
+        <p class="lead">Akses ditolak.</p>
+        <p class="text-muted">Kamu sudah login, tetapi peranmu tidak boleh membuka halaman ini.</p>
+        <a class="btn btn-tema" href="{{ url_for('index') }}">Kembali ke Beranda</a>
+    </div>
+</section>
+{% endblock %}

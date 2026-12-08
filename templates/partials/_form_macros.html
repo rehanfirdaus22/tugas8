@@ -1,0 +1,15 @@
+{# Macro render_field: label, input Bootstrap, dan pesan error di bawah field.
+   Nilai yang sudah diketik tetap terisi karena WTForms mengisi ulang field dari data POST. #}
+{% macro render_field(field, placeholder="") %}
+<div class="mb-3">
+    {{ field.label(class="form-label") }}
+    {% if field.type == "SelectField" %}
+        {{ field(class="form-select" ~ (" is-invalid" if field.errors else "")) }}
+    {% else %}
+        {{ field(class="form-control" ~ (" is-invalid" if field.errors else ""), placeholder=placeholder) }}
+    {% endif %}
+    {% for pesan in field.errors %}
+        <div class="invalid-feedback">{{ pesan }}</div>
+    {% endfor %}
+</div>
+{% endmacro %}

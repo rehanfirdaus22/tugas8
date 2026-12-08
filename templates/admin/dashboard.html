@@ -1,0 +1,56 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Dashboard Admin{% endblock %}
+{% block judul %}Dashboard{% endblock %}
+
+{% block admin_content %}
+<div class="d-flex justify-content-end mb-3">
+    <a class="btn btn-tema btn-sm" href="{{ url_for('admin_tambah_matakuliah') }}">+ Tambah Matakuliah</a>
+</div>
+
+{# Stat card: data statistik dikirim dari app.py (list of dict) #}
+<div class="row g-3 mb-4">
+    {% for s in statistik %}
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card text-bg-{{ s.warna }} stat-card h-100">
+            <div class="card-body">
+                <p class="stat-label">{{ s.label }}</p>
+                <p class="stat-nilai">{{ s.nilai }}</p>
+                <p class="stat-ket mb-0">{{ s.ket }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{# Tabel data: dari list Python #}
+<div class="table-card">
+    <div class="d-flex justify-content-between align-items-center p-3 pb-2">
+        <h2 class="h6 mb-0">Matakuliah Terbaru</h2>
+        <a class="small" href="{{ url_for('admin_matakuliah') }}">Lihat semua</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-head">
+                <tr>
+                    <th scope="col" class="col-no text-center">#</th>
+                    <th scope="col">Mata Kuliah</th>
+                    <th scope="col" class="text-center">Semester</th>
+                    <th scope="col" class="text-center">Nilai</th>
+                    <th scope="col" class="text-center">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for mk in terbaru %}
+                <tr>
+                    <td class="text-center">{{ loop.index }}</td>
+                    <td>{{ mk.nama }}</td>
+                    <td class="text-center">{{ mk.semester }}</td>
+                    <td class="text-center"><span class="badge text-bg-{{ mk.nilai | warna_nilai }}">{{ mk.nilai }}</span></td>
+                    <td class="text-center">{{ "Sangat baik" if mk.bobot >= 4 else "Baik" if mk.bobot >= 3 else "Cukup" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
